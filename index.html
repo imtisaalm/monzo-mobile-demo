@@ -191,7 +191,7 @@ header .contents a{color:#fff}
       <p>Monzo Mobile reduces the base price by 5% after each year, up to 30% after six years. Customers pay monthly and can leave without an exit fee. This demo compares that discount with a contract whose price rises each year. It then shows the work I would prioritise in the first year as Lead Product Manager, the measures I would use, and the customer problems I would watch for.</p>
     </div>
     <nav class="contents" aria-label="Contents"><ol>
-      <li><a href="#maths">What staying saves</a></li>
+      <li><a href="#maths">What you save by staying</a></li>
       <li><a href="#roadmap">First-year roadmap</a></li>
       <li><a href="#metrics">Metrics and guardrails</a></li>
       <li><a href="#day">A day in this job</a></li>
@@ -202,7 +202,7 @@ header .contents a{color:#fff}
 <main>
 <section class="block" id="maths" aria-labelledby="h-maths">
   <div>
-    <h2 id="h-maths">What staying saves</h2>
+    <h2 id="h-maths">What you save by staying</h2>
     <div class="controls">
       <fieldset id="plans"><legend>Pick a plan</legend></fieldset>
       <div>
@@ -378,13 +378,13 @@ function render() {
   }).join("");
 
   if (years === 1) {
-    $("headline").textContent = "Staying saves nothing in year one.";
+    $("headline").textContent = "You save nothing in year one.";
     $("sub").textContent = `Both cost ${gbp(end.monzo)}. The first 5% comes off after 12 months. The customer can leave any month, so year one has to be good enough without it.`;
     return;
   }
   const fromDiscount = base * 12 * years - end.monzo;
-  $("headline").textContent = `Staying saves ${gbp(end.soFar)} over ${years} years.`;
-  $("sub").textContent = `Monzo Mobile costs ${gbp(end.monzo)}. The rising contract costs ${gbp(end.contract)}. Of the saving, ${gbp(fromDiscount)} is Monzo's discount and ${gbp(end.soFar - fromDiscount)} depends on the contract really rising 5% a year. The customer can leave any month, so the saving has to be earned again each year.`;
+  $("headline").textContent = `You save ${gbp(end.soFar)} over ${years} years.`;
+  $("sub").textContent = `Monzo Mobile costs ${gbp(end.monzo)}. The rising contract costs ${gbp(end.contract)}. Of the saving, ${gbp(fromDiscount)} is Monzo's discount and ${gbp(end.soFar - fromDiscount)} depends on the contract really rising 5% a year. Customers can leave in any month.`;
 }
 
 $("plans").insertAdjacentHTML("beforeend", PLANS.map((p, i) =>
