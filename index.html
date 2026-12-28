@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monzo Mobile loyalty demo, Imtisaal Mian</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#fff7f5;color:#14201c}
+main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:34px;line-height:1.15;margin:8px 0}.tag{color:#ff4d56;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.card{background:#fff;border:1px solid #f3d9d7;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 8px 28px rgba(20,32,28,.06)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+button.plan{border:2px solid #eee;border-radius:14px;background:#fff;padding:16px;text-align:left;cursor:pointer;font-size:16px}
+button.plan.on{border-color:#ff4d56;background:#fff1f0}
+.price{font-size:28px;font-weight:800}label{font-weight:650}
+input[type=range]{width:100%}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #f0e2e0;text-align:left}
+.big{font-size:30px;font-weight:850;color:#d92d39}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+h2{margin-top:36px}small{color:#5b6b66}li{margin:6px 0}
+</style></head><body><main>
+<p class="tag">Working demo by Imtisaal Mian</p>
+<h1>Staying should pay. Here is the maths, on one screen.</h1>
+<p>Monzo Mobile rewards staying instead of switching: 5% off the base price after each year, up to 30% after six years, on a rolling monthly plan with no exit fees. This demo models that loyalty discount against a typical contract that rises each year, then sets out the first-year roadmap, metrics, and guardrails I would run as Lead Product Manager.</p>
+
+<section class="card"><h2 style="margin-top:0">1. Pick a plan</h2><div class="plans" id="plans"></div>
+<p><label>Years with Monzo Mobile: <span id="yearsLabel">3</span></label>
+<input id="years" type="range" min="1" max="7" value="3"></p>
+<p class="big" id="headline"></p><p id="sub"></p>
+<table><thead><tr><th>Year</th><th>Monzo Mobile</th><th>Typical contract, +5% a year</th></tr></thead><tbody id="rows"></tbody></table>
+<small>Plans: 10GB £8, 30GB £12 with 10GB Europe roaming, Unlimited £20 with 25GB roaming. Discount is 5 points of base price per year after year one, capped at 30%. Comparison contract rises 5% yearly from the same starting price. Illustrative model built from Monzo's published pricing and discount rules.</small>
+</section>
+
+<section class="card"><h2 style="margin-top:0">2. First-year roadmap</h2><div class="grid">
+<div><h3>Quarter 1, discovery and activation</h3><ul><li>Find where eligible customers drop out between seeing Monzo Mobile and activating the eSIM.</li><li>Test plan-picker explanations that state data, roaming, and the loyalty path in plain words.</li><li>Instrument activation, port-in success, and first-bill comprehension.</li></ul></div>
+<div><h3>Quarter 2, retention proof</h3><ul><li>Show each customer their discount anniversary and next price inside the app.</li><li>Test roaming add-on prompts before travel, measured on attach rate and support contacts.</li><li>Review partner performance on coverage complaints and activation failures.</li></ul></div>
+<div><h3>Quarter 3, broader connectivity</h3><ul><li>Interview churned and retained customers on coverage, price, and trust.</li><li>Prototype family or second-line offers only where research shows demand.</li><li>Price-test plan tiers against unit cost to serve.</li></ul></div>
+<div><h3>Quarter 4, scale what retained</h3><ul><li>Expand the journeys with proven retention and low complaint rates.</li><li>Publish a plain-English annual price promise review.</li><li>Set year-two bets from cohort economics, not launch volume.</li></ul></div>
+</div></section>
+
+<section class="card"><h2 style="margin-top:0">3. Metrics and guardrails</h2><div class="grid">
+<div><h3>Primary metrics</h3><ul><li>Activation rate from eligible customers who start sign-up.</li><li>Retention at 3, 6, and 12 months.</li><li>Revenue and margin per active line.</li><li>Roaming attach rate among travellers.</li></ul></div>
+<div><h3>Guardrails</h3><ul><li>Complaints per 1,000 lines and billing-comprehension checks.</li><li>Support contacts per activation.</li><li>Port-in and eSIM failure rates by partner.</li><li>No price or coverage claim ships without evidence a customer can check.</li></ul></div>
+</div><p>If complaints or support contacts rise, expansion work pauses and the team fixes reliability and clarity first. Retention bought with confusion is not retention.</p></section>
+</main>
+<script>
+const plans=[{name:"10GB",price:8,note:"No roaming included"},{name:"30GB",price:12,note:"10GB Europe roaming"},{name:"Unlimited",price:20,note:"25GB roaming"}];
+let sel=1;const years=document.getElementById('years');
+function money(n){return "£"+n.toFixed(2)}
+function render(){
+ document.getElementById('plans').innerHTML=plans.map((p,i)=>`<button class="plan ${i===sel?'on':''}" onclick="sel=${i};render()"><div class="price">${money(p.price)}</div><b>${p.name}</b><br><small>${p.note}</small></button>`).join('');
+ const y=+years.value;document.getElementById('yearsLabel').textContent=y;
+ const base=plans[sel].price;let monzoTotal=0,rivalTotal=0,rows="";
+ for(let yr=1;yr<=y;yr++){
+   const discount=Math.min(30,(yr-1)*5)/100;
+   const m=base*(1-discount), r=base*Math.pow(1.05,yr-1);
+   monzoTotal+=m*12;rivalTotal+=r*12;
+   rows+=`<tr><td>Year ${yr}</td><td>${money(m)} a month</td><td>${money(r)} a month</td></tr>`;
+ }
+ document.getElementById('rows').innerHTML=rows;
+ document.getElementById('headline').textContent=`Staying saves ${money(rivalTotal-monzoTotal)} over ${y} year${y>1?'s':''}.`;
+ document.getElementById('sub').textContent=`Monzo Mobile total ${money(monzoTotal)}. Typical rising contract total ${money(rivalTotal)}. The customer can leave any month, so the saving has to be earned again each year.`;
+}
+years.oninput=render;render();
+</script></body></html>
