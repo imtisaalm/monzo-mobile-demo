@@ -144,6 +144,40 @@ footer p{max-width:80ch}
 }
 @media (max-width:350px){#model{font-size:13px}#model thead th{font-size:12px}#model td,#model th{padding-right:5px}}
 @media print{.page{padding:0;max-width:none}section.block{break-inside:avoid;margin-top:28px}}
+
+/* Monzo-style UI pass */
+body{background:#fff1ec}
+.wrap{max-width:1120px;padding:28px 22px 72px}
+header{background:#ff4f40;color:#fff;border:0;border-radius:32px;padding:44px 44px 36px;margin-bottom:22px}
+header .eyebrow,header .standfirst,header .meta{color:#ffe3df}
+header .meta{border-top-color:rgba(255,255,255,.35)}
+header .meta b{color:#fff}
+header h1{color:#fff}
+.contents li::before{color:#ffd2cc}
+.contents a{color:#fff;font-weight:650}
+.block{background:#fff;border:1px solid #ffd9d2;border-radius:28px;padding:34px 36px;margin-bottom:22px;box-shadow:0 10px 30px rgba(198,42,30,.07)}
+h2{font-size:28px;letter-spacing:-.02em}
+.plan span{border-radius:999px;padding:10px 18px;border-color:#e8d5d1}
+.plan input:checked+span{background:#14233c;color:#fff;border-color:#14233c;box-shadow:none}
+.plan input:checked+span small{color:#ffd2cc}
+input[type=range]{accent-color:#ff4f40}
+.result{background:#fff5f2;border:0;border-radius:20px;padding:20px 22px}
+.saving em{color:#ff4f40}
+thead th{border-bottom-color:#ff4f40}
+.rule{border-left-color:#ff4f40;background:#fff5f2;border-radius:0 16px 16px 0;padding:14px 18px}
+footer{color:#7a5a55}
+@media(max-width:640px){header{padding:30px 24px;border-radius:24px}.block{padding:26px 20px;border-radius:22px}}
+
+header .block{background:transparent;border:0;box-shadow:none;padding:0;margin:0}
+header .byline{color:#ffe3df}
+header .byline b{color:#fff}
+header p{color:#fff}
+header .contents a{color:#fff}
+.plan span{border-radius:0;padding:0}
+.plan input:checked+span{background:transparent;color:inherit}
+.plan{border-radius:14px;padding:10px 12px}
+.plan:has(:checked){background:#fff1ec;outline:2px solid #ff4f40}
+.plan input{accent-color:#ff4f40}
 </style>
 </head>
 <body>
