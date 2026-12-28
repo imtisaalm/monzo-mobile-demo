@@ -187,8 +187,8 @@ header .contents a{color:#fff}
   <div class="byline"><span>Working demo by <b>Imtisaal Mian</b></span><span>Application for Lead Product Manager, Monzo Mobile</span></div>
   <div class="block">
     <div>
-      <h1>Staying should pay. Here is the maths, on one screen.</h1>
-      <p>Monzo Mobile rewards staying instead of switching: 5% off the base price after each year, up to 30% after six years, on a rolling monthly plan with no exit fees. This demo models that discount against a contract that rises each year. It then sets out the first-year roadmap, metrics and guardrails I would run as Lead Product Manager.</p>
+      <h1>The cost of staying, compared with a contract that rises each year</h1>
+      <p>Monzo Mobile reduces the base price by 5% after each year, up to 30% after six years. Customers pay monthly and can leave without an exit fee. This demo compares that discount with a contract whose price rises each year. It then shows the work I would prioritise in the first year as Lead Product Manager, the measures I would use, and the customer problems I would watch for.</p>
     </div>
     <nav class="contents" aria-label="Contents"><ol>
       <li><a href="#maths">What staying saves</a></li>
@@ -233,7 +233,7 @@ header .contents a{color:#fff}
   <aside class="notes" aria-label="Notes on the calculator"><ol>
     <li id="n1"><b>1</b><span>Five points of the base price for each full year, capped at 30%. Nothing in year one. Year 7 is the first year at the cap. <a href="https://monzo.com/help/monzo-mobile/loyalty-discount">Monzo's discount rules</a>.</span></li>
     <li id="n2"><b>2</b><span>My assumption, not a quote from a network. It starts at the same price and rises 5% a year. Since January 2025, new UK contracts must state rises in <a href="https://www.ofcom.org.uk/phones-and-broadband/saving-money/telecoms-price-rises-what-are-your-rights">pounds and pence</a>, so a live version should use each network's real figure.</span></li>
-    <li><b>3</b><span>The model leaves out switching. A customer who moves to a cheaper SIM each year could beat both columns.</span></li>
+    <li><b>3</b><span>The model does not include customers who switch providers each year. A customer who finds a cheaper SIM each year could pay less than either option shown.</span></li>
     <li><b>4</b><span>Monthly prices are rounded to the penny, then multiplied by 12. You can check every row by hand.</span></li>
     <li><b>5</b><span>Plans and roaming from <a href="https://monzo.com/help/monzo-mobile/plans-and-pricing">Monzo's pricing page</a>, checked 28 December 2026.</span></li>
   </ol></aside>
@@ -242,33 +242,33 @@ header .contents a{color:#fff}
 <section class="block" id="roadmap" aria-labelledby="h-road">
   <div>
     <h2 id="h-road">First-year roadmap</h2>
-    <p>Fix the way in, prove people stay, then widen. Each line has a measure, so it can be stopped.</p>
+    <p>First, make joining and moving an existing number work properly. Next, check whether customers stay after the first year. Only then consider adding more services. Each piece of work has a measure and a point at which we would stop or change it.</p>
     <table class="plan-year stack">
       <thead><tr><th scope="col" class="q">Quarter</th><th scope="col">Work</th><th scope="col" class="m">Judged on</th></tr></thead>
       <tbody>
-        <tr><th scope="rowgroup" rowspan="3" class="q">Quarter 1 <small>Discovery and activation</small></th><td>Find where eligible customers drop out between seeing Monzo Mobile and activating the eSIM.</td><td class="soft" data-l="Judged on">Activation rate</td></tr>
+        <tr><th scope="rowgroup" rowspan="3" class="q">Quarter 1 <small>Research, joining and number transfer</small></th><td>Find where eligible customers drop out between seeing Monzo Mobile and activating the eSIM.</td><td class="soft" data-l="Judged on">Activation rate</td></tr>
         <tr><td>Test plan-picker explanations that state data, roaming and the loyalty path in plain words.</td><td class="soft" data-l="Judged on">Activation rate, support contacts per activation</td></tr>
         <tr><td>Instrument activation, port-in success and first-bill comprehension.<sup><a href="#n6" aria-label="Note 6">6</a></sup></td><td class="soft" data-l="Judged on">A baseline for each</td></tr>
       </tbody>
       <tbody>
-        <tr><th scope="rowgroup" rowspan="3" class="q">Quarter 2 <small>Retention proof</small></th><td>Show each customer their discount anniversary and next price inside the app.<sup><a href="#n7" aria-label="Note 7">7</a></sup></td><td class="soft" data-l="Judged on">Retention at 3 and 6 months</td></tr>
+        <tr><th scope="rowgroup" rowspan="3" class="q">Quarter 2 <small>Check whether customers stay</small></th><td>Show each customer their discount anniversary and next price inside the app.<sup><a href="#n7" aria-label="Note 7">7</a></sup></td><td class="soft" data-l="Judged on">Retention at 3 and 6 months</td></tr>
         <tr><td>Test roaming add-on prompts before travel.</td><td class="soft" data-l="Judged on">Roaming attach rate, support contacts</td></tr>
         <tr><td>Review partner performance on coverage complaints and activation failures.</td><td class="soft" data-l="Judged on">Complaints, failure rates by partner</td></tr>
       </tbody>
       <tbody>
-        <tr><th scope="rowgroup" rowspan="3" class="q">Quarter 3 <small>Broader connectivity</small></th><td>Interview churned and retained customers on coverage, price and trust.</td><td class="soft" data-l="Judged on">Reasons that explain the retention curve</td></tr>
+        <tr><th scope="rowgroup" rowspan="3" class="q">Quarter 3 <small>Additional connectivity services</small></th><td>Interview churned and retained customers on coverage, price and trust.</td><td class="soft" data-l="Judged on">Reasons that explain the retention curve</td></tr>
         <tr><td>Prototype family or second-line offers only where research shows demand.</td><td class="soft" data-l="Judged on">Demand in research, before any build</td></tr>
         <tr><td>Price-test plan tiers against unit cost to serve.</td><td class="soft" data-l="Judged on">Revenue and margin per active line</td></tr>
       </tbody>
       <tbody>
-        <tr><th scope="rowgroup" rowspan="3" class="q">Quarter 4 <small>Scale what retained</small></th><td>Expand the journeys with proven retention and low complaint rates.</td><td class="soft" data-l="Judged on">Retention, complaints per 1,000 lines</td></tr>
+        <tr><th scope="rowgroup" rowspan="3" class="q">Quarter 4 <small>Expand the services customers keep using</small></th><td>Expand the journeys with proven retention and low complaint rates.</td><td class="soft" data-l="Judged on">Retention, complaints per 1,000 lines</td></tr>
         <tr><td>Publish a plain-English annual price promise review.</td><td class="soft" data-l="Judged on">Billing-comprehension checks</td></tr>
         <tr><td>Set year-two bets from cohort economics, not launch volume.</td><td class="soft" data-l="Judged on">Margin per active line, by cohort</td></tr>
       </tbody>
     </table>
   </div>
   <aside class="notes" aria-label="Notes on the roadmap"><ol>
-    <li id="n6"><b>6</b><span>There are no targets on this page. I do not have Monzo's numbers, and a guessed target would be worse than none. Quarter 1 sets the baselines.</span></li>
+    <li id="n6"><b>6</b><span>This page does not include targets because I do not have Monzo's current figures. We would measure the starting position in Quarter 1 and set targets from that.</span></li>
     <li id="n7"><b>7</b><span>The first 5% arrives after 12 months. For a customer who joins during this roadmap, year one can only test the promise of a discount, not the discount.</span></li>
   </ol></aside>
 </section>
@@ -276,7 +276,7 @@ header .contents a{color:#fff}
 <section class="block" id="metrics" aria-labelledby="h-met">
   <div>
     <h2 id="h-met">Metrics and guardrails</h2>
-    <h3>Primary metrics: is it working?</h3>
+    <h3>Primary measures</h3>
     <table class="stack">
       <thead><tr><th scope="col" class="half">Metric</th><th scope="col">Where the roadmap works on it</th></tr></thead>
       <tbody>
@@ -286,7 +286,7 @@ header .contents a{color:#fff}
         <tr><th scope="row">Roaming attach rate among travellers</th><td data-l="Roadmap">Quarter 2, prompts before travel</td></tr>
       </tbody>
     </table>
-    <h3>Guardrails: is it hurting anyone?</h3>
+    <h3>Customer problems to watch</h3>
     <table class="stack">
       <thead><tr><th scope="col" class="half">Guardrail</th><th scope="col">What happens if it slips</th></tr></thead>
       <tbody>
@@ -296,7 +296,7 @@ header .contents a{color:#fff}
         <tr><th scope="row">Evidence a customer can check, for every price or coverage claim</th><td data-l="If it slips">The claim does not ship</td></tr>
       </tbody>
     </table>
-    <p class="rule">If complaints or support contacts rise, expansion work pauses and the team fixes reliability and clarity first. Retention bought with confusion is not retention.</p>
+    <p class="rule">If complaints or support contacts rise, we would pause work on new services and fix the causes of those complaints first. We would not treat customers who stay because they misunderstood the price or terms as a success.</p>
   </div>
   <aside class="notes" aria-label="Notes on the metrics"><ol>
     <li id="n8"><b>8</b><span>The 12-month figure is slow. A group that joins in Quarter 1 cannot be read until Quarter 1 of the next year, so the 3 and 6-month figures steer year one.</span></li>
@@ -306,17 +306,17 @@ header .contents a{color:#fff}
 <section class="block" id="day" aria-labelledby="h-day">
   <div>
     <h2 id="h-day">A day in this job</h2>
-    <p>The job is deciding what to build, proving it with customer and commercial evidence, and answering for adoption, retention, revenue and trust.</p>
+    <p>I would decide what to build, test those decisions against customer behaviour and commercial results, and report on customer numbers, how many customers stay, revenue, and complaints about price or terms.</p>
     <table class="day stack">
       <thead><tr><th scope="col" class="t">Time</th><th scope="col" class="w">Block</th><th scope="col">What I do</th><th scope="col" class="d">What it settles</th></tr></thead>
       <tbody>
-        <tr><th scope="row">9:00 AM</th><th scope="row">Metrics</th><td>Check yesterday's activations, port-in failures, churn, complaints and support contacts.</td><td data-l="Settles">Whether anything needs the team today.</td></tr>
-        <tr><th scope="row">10:00 AM</th><th scope="row">Squad planning</th><td>Set the week's priorities with engineering, design, data and research.</td><td data-l="Settles">What we say no to: work that does not move activation, retention or trust.</td></tr>
-        <tr><th scope="row">11:00 AM</th><th scope="row">Customers</th><td>Watch research sessions or read support tickets.</td><td data-l="Settles">Where people misunderstand price, data, roaming or coverage.</td></tr>
-        <tr><th scope="row">1:00 PM</th><th scope="row">Partners and money</th><td>Review network partner performance and unit cost to serve.</td><td data-l="Settles">Whether a price, plan or roaming change earns its cost.</td></tr>
-        <tr><th scope="row">2:30 PM</th><th scope="row">Product review</th><td>Present strategy, evidence and trade-offs to senior stakeholders.</td><td data-l="Settles">Whether the bet stands. Defend it with data, then change it where the challenge is right.</td></tr>
-        <tr><th scope="row">4:00 PM</th><th scope="row">Ship and measure</th><td>Review experiments and releases with the squad.</td><td data-l="Settles">Whether anything widens. Complaints, billing confusion and activation failures come first.</td></tr>
-        <tr><th scope="row">5:00 PM</th><th scope="row">Write it down</th><td>Record decisions and update the roadmap.</td><td data-l="Settles">What Marketing, Operations and Customer Experience hear about what changes for customers next.</td></tr>
+        <tr><th scope="row">9:00 AM</th><th scope="row">Metrics</th><td>Check yesterday's activations, port-in failures, churn, complaints and support contacts.</td><td data-l="Settles">Decide whether the team needs to act today.</td></tr>
+        <tr><th scope="row">10:00 AM</th><th scope="row">Squad planning</th><td>Set the week's priorities with engineering, design, data and research.</td><td data-l="Settles">Decide which requests to decline because they would not improve joining, help customers stay, or reduce complaints.</td></tr>
+        <tr><th scope="row">11:00 AM</th><th scope="row">Customers</th><td>Watch research sessions or read support tickets.</td><td data-l="Settles">Identify where customers misunderstand the price, data allowance, roaming charges or coverage.</td></tr>
+        <tr><th scope="row">1:00 PM</th><th scope="row">Partners and money</th><td>Review the network partner's performance and the cost of serving each customer.</td><td data-l="Settles">Decide whether a change to price, plans or roaming would cover its cost.</td></tr>
+        <tr><th scope="row">2:30 PM</th><th scope="row">Product review</th><td>Present strategy, evidence and trade-offs to senior stakeholders.</td><td data-l="Settles">Decide whether to continue with the current plan. I would explain the evidence for it and change it where senior stakeholders identify a problem.</td></tr>
+        <tr><th scope="row">4:00 PM</th><th scope="row">Ship and measure</th><td>Review experiments and releases with the squad.</td><td data-l="Settles">Decide whether to expand a release. We would deal with complaints, billing confusion and failed activations before expanding it.</td></tr>
+        <tr><th scope="row">5:00 PM</th><th scope="row">Record decisions</th><td>Record decisions and update the plan.</td><td data-l="Settles">Tell Marketing, Operations and Customer Experience what will change for customers next.</td></tr>
       </tbody>
     </table>
   </div>
