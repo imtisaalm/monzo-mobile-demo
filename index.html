@@ -1,69 +1,363 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Monzo Mobile loyalty demo, Imtisaal Mian</title>
+<meta name="description" content="A working model of the Monzo Mobile loyalty discount, with a first-year roadmap, metrics and guardrails.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
 <style>
-body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#fff7f5;color:#14201c}
-main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
-h1{font-size:34px;line-height:1.15;margin:8px 0}.tag{color:#ff4d56;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
-.card{background:#fff;border:1px solid #f3d9d7;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 8px 28px rgba(20,32,28,.06)}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-button.plan{border:2px solid #eee;border-radius:14px;background:#fff;padding:16px;text-align:left;cursor:pointer;font-size:16px}
-button.plan.on{border-color:#ff4d56;background:#fff1f0}
-.price{font-size:28px;font-weight:800}label{font-weight:650}
-input[type=range]{width:100%}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #f0e2e0;text-align:left}
-.big{font-size:30px;font-weight:850;color:#d92d39}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-h2{margin-top:36px}small{color:#5b6b66}li{margin:6px 0}
-</style></head><body><main>
-<p class="tag">Working demo by Imtisaal Mian</p>
-<h1>Staying should pay. Here is the maths, on one screen.</h1>
-<p>Monzo Mobile rewards staying instead of switching: 5% off the base price after each year, up to 30% after six years, on a rolling monthly plan with no exit fees. This demo models that loyalty discount against a typical contract that rises each year, then sets out the first-year roadmap, metrics, and guardrails I would run as Lead Product Manager.</p>
+:root{
+  --ink:#091723;      /* Monzo navy: text and heavy rules */
+  --muted:#52606b;    /* notes, secondary cells */
+  --line:#cfd6da;     /* table rules */
+  --wash:#f1f4f5;     /* selected years */
+  --coral:#ff4f40;    /* only ever means "the Monzo Mobile price" */
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums}
+.page{max-width:1120px;margin:0 auto;padding:20px 32px 64px}
+a{color:inherit;text-underline-offset:2px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+p{margin:0 0 12px;max-width:68ch}
 
-<section class="card"><h2 style="margin-top:0">A day in this job</h2>
-<p><b>9:00 AM, metrics.</b> Check yesterday's activations, port-in failures, churn, complaints, and support contacts. Decide whether anything needs the team today.</p>
-<p><b>10:00 AM, squad planning.</b> Set the week's priorities with engineering, design, data, and research. Say no to work that does not move activation, retention, or trust.</p>
-<p><b>11:00 AM, customers.</b> Watch research sessions or read support tickets. Find where people misunderstand price, data, roaming, or coverage.</p>
-<p><b>1:00 PM, partners and money.</b> Review network partner performance and unit cost to serve. Decide whether a price, plan, or roaming change earns its cost.</p>
-<p><b>2:30 PM, product review.</b> Present strategy, evidence, and trade-offs to senior stakeholders. Defend the bet with data, then change it where the challenge is right.</p>
-<p><b>4:00 PM, ship and measure.</b> Review experiments and releases with the squad. Check guardrails before anything widens: complaints, billing confusion, activation failures.</p>
-<p><b>5:00 PM, write it down.</b> Record decisions, update the roadmap, and tell Marketing, Operations, and Customer Experience what changes for customers next.</p>
-<p>The job is deciding what to build, proving it with customer and commercial evidence, and answering for adoption, retention, revenue, and trust.</p></section>
-<section class="card"><h2 style="margin-top:0">1. Pick a plan</h2><div class="plans" id="plans"></div>
-<p><label>Years with Monzo Mobile: <span id="yearsLabel">3</span></label>
-<input id="years" type="range" min="1" max="7" value="3"></p>
-<p class="big" id="headline"></p><p id="sub"></p>
-<table><thead><tr><th>Year</th><th>Monzo Mobile</th><th>Typical contract, +5% a year</th></tr></thead><tbody id="rows"></tbody></table>
-<small>Plans: 10GB £8, 30GB £12 with 10GB Europe roaming, Unlimited £20 with 25GB roaming. Discount is 5 points of base price per year after year one, capped at 30%. Comparison contract rises 5% yearly from the same starting price. Illustrative model built from Monzo's published pricing and discount rules.</small>
+/* Every block is a working column plus a notes margin */
+.block{display:grid;grid-template-columns:minmax(0,1fr) 232px;column-gap:48px}
+section.block{border-top:2px solid var(--ink);margin-top:56px;padding-top:12px}
+header+main>section:first-child{margin-top:18px}
+
+h1{font-size:42px;line-height:1.06;font-weight:700;font-stretch:86%;letter-spacing:-.012em;margin:0 0 12px;max-width:17em;text-wrap:balance}
+h2{font-size:25px;line-height:1.2;font-weight:700;font-stretch:90%;margin:0 0 6px}
+h3{font-size:16px;line-height:1.4;font-weight:700;margin:28px 0 4px}
+.byline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:14px;color:var(--muted);margin-bottom:22px}
+.byline b{color:var(--ink);font-weight:600}
+.contents{font-size:14px;line-height:1.4;align-self:end;padding-bottom:12px}
+.contents ol{list-style:none;margin:0;padding:0}
+.contents li{border-top:1px solid var(--line);padding:5px 0}
+
+/* Margin notes */
+.notes{font-size:13px;line-height:1.45;color:var(--muted)}
+.notes ol{list-style:none;margin:4px 0 0;padding:0}
+.notes li{display:grid;grid-template-columns:16px 1fr;margin-bottom:14px}
+.notes li>b{color:var(--ink);font-weight:600}
+.notes li:target{color:var(--ink);background:var(--wash);box-shadow:0 0 0 6px var(--wash)}
+sup{line-height:0;font-size:11px;font-weight:600}
+sup a{text-decoration:none;padding:4px 3px}
+sup a:hover{text-decoration:underline}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid var(--line)}
+th:last-child,td:last-child{padding-right:0}
+thead th{font-size:13px;line-height:1.3;font-weight:600;color:var(--muted);vertical-align:bottom;border-bottom:1px solid var(--ink)}
+tbody th{font-weight:600}
+.num{text-align:right}
+td.soft{color:var(--muted)}
+
+/* Calculator controls */
+.controls{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;margin:8px 0 16px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.lab{font-size:14px;line-height:24px;font-weight:600;padding:0;margin:0 0 6px;display:block}
+.plan{display:grid;grid-template-columns:26px 88px 1fr auto;align-items:center;padding:5px 0;border-top:1px solid var(--line);cursor:pointer;font-size:15px}
+.plan:last-child{border-bottom:1px solid var(--line)}
+.plan input{margin:0;width:16px;height:16px;accent-color:var(--ink)}
+.plan span:nth-of-type(2){color:var(--muted)}
+.plan:hover{background:var(--wash)}
+.plan:has(:checked) span:first-of-type,.plan:has(:checked) span:last-of-type{font-weight:700}
+.lab output{font-size:20px;line-height:1;font-weight:700;margin-left:4px}
+input[type=range]{display:block;width:100%;height:28px;margin:4px 0 0;accent-color:var(--ink);cursor:pointer}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.ticks span{width:16px;text-align:center}
+
+.result{margin:0 0 12px}
+.saving{font-size:32px;line-height:1.15;font-weight:700;font-stretch:88%;letter-spacing:-.008em;margin:0 0 6px;max-width:none}
+.result p:last-child{margin:0;max-width:none}
+
+/* Year table */
+#model td,#model th{white-space:nowrap}
+#model thead th{white-space:normal}
+#model td,#model tbody th{padding-top:5px;padding-bottom:5px}
+#model tr.in{background:var(--wash)}
+#model tr.out td,#model tr.out th{color:#6a7781;font-weight:400}
+#model tr.last td,#model tr.last th{border-bottom:2px solid var(--ink)}
+#model tr.last td:last-child{font-weight:700}
+#model td:first-child,#model th:first-child{padding-left:8px}
+#model td:last-child,#model th:last-child{padding-right:8px}
+#model .drawn{width:27%}
+.gap{position:relative;display:block;height:21px}
+.gap i{position:absolute;top:50%}
+.gap .bar{height:1px;background:var(--ink)}
+.gap .them,.gap .us{width:11px;height:11px;margin:-5px 0 0 -5.5px;border-radius:50%}
+.gap .them{background:#fff;border:2px solid var(--ink)}
+.gap .us{background:var(--coral)}
+.out .gap{opacity:.5}
+.key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-.5px}
+.key.us{background:var(--coral)}
+.key.them{border:2px solid var(--ink)}
+
+/* Document tables */
+.plan-year tbody tr:last-child>*,.plan-year .q{border-bottom:1px solid var(--ink)}
+.plan-year .q{width:21%}
+.plan-year .q small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+.plan-year .m{width:27%}
+.day .t{width:84px;white-space:nowrap}
+.day .w{width:130px}
+.day .d{width:38%}
+.half{width:50%}
+.rule{font-size:19px;line-height:1.4;font-weight:600;margin:24px 0 0;max-width:36em}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:12px;font-size:13px;color:var(--muted)}
+footer p{max-width:80ch}
+
+@media (max-width:900px){
+  .page{padding:20px 18px 48px}
+  .block{grid-template-columns:minmax(0,1fr)}
+  .notes{margin-top:22px}
+  .notes ol{max-width:62ch}
+  .notes li{margin-bottom:9px}
+  h1{font-size:34px}
+  .byline{margin-bottom:26px}
+}
+@media (max-width:640px){
+  .controls{grid-template-columns:minmax(0,1fr);gap:20px}
+  .saving{font-size:27px}
+  .plan{grid-template-columns:26px 82px 1fr auto;padding:10px 0}
+  #model{font-size:14px}
+  #model .drawn,#model .yr{display:none}
+  #model td,#model th{padding-right:8px}
+  #model td:first-child,#model th:first-child{padding-left:4px}
+  #model td:last-child,#model th:last-child{padding-right:4px}
+  /* Document tables become labelled lists: no sideways scrolling */
+  .stack,.stack tbody,.stack tr,.stack th,.stack td{display:block;width:auto!important}
+  .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .stack tr{border-bottom:1px solid var(--line);padding:9px 0}
+  .stack th,.stack td{border:0!important;padding:0}
+  .stack td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
+  .stack td[data-l]{font-size:14px;margin-top:3px}
+  .plan-year tbody+tbody{border-top:1px solid var(--ink)}
+  .plan-year .q{margin-bottom:8px}
+  .plan-year .q small{display:inline;margin-left:4px}
+}
+@media (max-width:350px){#model{font-size:13px}#model thead th{font-size:12px}#model td,#model th{padding-right:5px}}
+@media print{.page{padding:0;max-width:none}section.block{break-inside:avoid;margin-top:28px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="byline"><span>Working demo by <b>Imtisaal Mian</b></span><span>Application for Lead Product Manager, Monzo Mobile</span></div>
+  <div class="block">
+    <div>
+      <h1>Staying should pay. Here is the maths, on one screen.</h1>
+      <p>Monzo Mobile rewards staying instead of switching: 5% off the base price after each year, up to 30% after six years, on a rolling monthly plan with no exit fees. This demo models that discount against a contract that rises each year. It then sets out the first-year roadmap, metrics and guardrails I would run as Lead Product Manager.</p>
+    </div>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#maths">What staying saves</a></li>
+      <li><a href="#roadmap">First-year roadmap</a></li>
+      <li><a href="#metrics">Metrics and guardrails</a></li>
+      <li><a href="#day">A day in this job</a></li>
+    </ol></nav>
+  </div>
+</header>
+
+<main>
+<section class="block" id="maths" aria-labelledby="h-maths">
+  <div>
+    <h2 id="h-maths">What staying saves</h2>
+    <div class="controls">
+      <fieldset id="plans"><legend>Pick a plan</legend></fieldset>
+      <div>
+        <label class="lab" for="years">Years with Monzo Mobile: <output id="yearsLabel" for="years">3</output></label>
+        <input id="years" type="range" min="1" max="7" step="1" value="3">
+        <div class="ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <p class="saving" id="headline"></p>
+      <p id="sub"></p>
+    </div>
+
+    <table id="model">
+      <thead><tr>
+        <th scope="col">Year</th>
+        <th scope="col" class="num">Discount<sup><a href="#n1" aria-label="Note 1">1</a></sup></th>
+        <th scope="col" class="num"><span class="key us"></span>Monzo Mobile, a&nbsp;month</th>
+        <th scope="col" class="num"><span class="key them"></span>Contract +5%, a&nbsp;month<sup><a href="#n2" aria-label="Note 2">2</a></sup></th>
+        <th scope="col" class="drawn">The gap, drawn</th>
+        <th scope="col" class="num yr">Saved that year</th>
+        <th scope="col" class="num">Saved so far</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <aside class="notes" aria-label="Notes on the calculator"><ol>
+    <li id="n1"><b>1</b><span>Five points of the base price for each full year, capped at 30%. Nothing in year one. Year 7 is the first year at the cap. <a href="https://monzo.com/help/monzo-mobile/loyalty-discount">Monzo's discount rules</a>.</span></li>
+    <li id="n2"><b>2</b><span>My assumption, not a quote from a network. It starts at the same price and rises 5% a year. Since January 2025, new UK contracts must state rises in <a href="https://www.ofcom.org.uk/phones-and-broadband/saving-money/telecoms-price-rises-what-are-your-rights">pounds and pence</a>, so a live version should use each network's real figure.</span></li>
+    <li><b>3</b><span>The model leaves out switching. A customer who moves to a cheaper SIM each year could beat both columns.</span></li>
+    <li><b>4</b><span>Monthly prices are rounded to the penny, then multiplied by 12. You can check every row by hand.</span></li>
+    <li><b>5</b><span>Plans and roaming from <a href="https://monzo.com/help/monzo-mobile/plans-and-pricing">Monzo's pricing page</a>, checked 28 December 2026.</span></li>
+  </ol></aside>
 </section>
 
-<section class="card"><h2 style="margin-top:0">2. First-year roadmap</h2><div class="grid">
-<div><h3>Quarter 1, discovery and activation</h3><ul><li>Find where eligible customers drop out between seeing Monzo Mobile and activating the eSIM.</li><li>Test plan-picker explanations that state data, roaming, and the loyalty path in plain words.</li><li>Instrument activation, port-in success, and first-bill comprehension.</li></ul></div>
-<div><h3>Quarter 2, retention proof</h3><ul><li>Show each customer their discount anniversary and next price inside the app.</li><li>Test roaming add-on prompts before travel, measured on attach rate and support contacts.</li><li>Review partner performance on coverage complaints and activation failures.</li></ul></div>
-<div><h3>Quarter 3, broader connectivity</h3><ul><li>Interview churned and retained customers on coverage, price, and trust.</li><li>Prototype family or second-line offers only where research shows demand.</li><li>Price-test plan tiers against unit cost to serve.</li></ul></div>
-<div><h3>Quarter 4, scale what retained</h3><ul><li>Expand the journeys with proven retention and low complaint rates.</li><li>Publish a plain-English annual price promise review.</li><li>Set year-two bets from cohort economics, not launch volume.</li></ul></div>
-</div></section>
+<section class="block" id="roadmap" aria-labelledby="h-road">
+  <div>
+    <h2 id="h-road">First-year roadmap</h2>
+    <p>Fix the way in, prove people stay, then widen. Each line has a measure, so it can be stopped.</p>
+    <table class="plan-year stack">
+      <thead><tr><th scope="col" class="q">Quarter</th><th scope="col">Work</th><th scope="col" class="m">Judged on</th></tr></thead>
+      <tbody>
+        <tr><th scope="rowgroup" rowspan="3" class="q">Quarter 1 <small>Discovery and activation</small></th><td>Find where eligible customers drop out between seeing Monzo Mobile and activating the eSIM.</td><td class="soft" data-l="Judged on">Activation rate</td></tr>
+        <tr><td>Test plan-picker explanations that state data, roaming and the loyalty path in plain words.</td><td class="soft" data-l="Judged on">Activation rate, support contacts per activation</td></tr>
+        <tr><td>Instrument activation, port-in success and first-bill comprehension.<sup><a href="#n6" aria-label="Note 6">6</a></sup></td><td class="soft" data-l="Judged on">A baseline for each</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" rowspan="3" class="q">Quarter 2 <small>Retention proof</small></th><td>Show each customer their discount anniversary and next price inside the app.<sup><a href="#n7" aria-label="Note 7">7</a></sup></td><td class="soft" data-l="Judged on">Retention at 3 and 6 months</td></tr>
+        <tr><td>Test roaming add-on prompts before travel.</td><td class="soft" data-l="Judged on">Roaming attach rate, support contacts</td></tr>
+        <tr><td>Review partner performance on coverage complaints and activation failures.</td><td class="soft" data-l="Judged on">Complaints, failure rates by partner</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" rowspan="3" class="q">Quarter 3 <small>Broader connectivity</small></th><td>Interview churned and retained customers on coverage, price and trust.</td><td class="soft" data-l="Judged on">Reasons that explain the retention curve</td></tr>
+        <tr><td>Prototype family or second-line offers only where research shows demand.</td><td class="soft" data-l="Judged on">Demand in research, before any build</td></tr>
+        <tr><td>Price-test plan tiers against unit cost to serve.</td><td class="soft" data-l="Judged on">Revenue and margin per active line</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" rowspan="3" class="q">Quarter 4 <small>Scale what retained</small></th><td>Expand the journeys with proven retention and low complaint rates.</td><td class="soft" data-l="Judged on">Retention, complaints per 1,000 lines</td></tr>
+        <tr><td>Publish a plain-English annual price promise review.</td><td class="soft" data-l="Judged on">Billing-comprehension checks</td></tr>
+        <tr><td>Set year-two bets from cohort economics, not launch volume.</td><td class="soft" data-l="Judged on">Margin per active line, by cohort</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="notes" aria-label="Notes on the roadmap"><ol>
+    <li id="n6"><b>6</b><span>There are no targets on this page. I do not have Monzo's numbers, and a guessed target would be worse than none. Quarter 1 sets the baselines.</span></li>
+    <li id="n7"><b>7</b><span>The first 5% arrives after 12 months. For a customer who joins during this roadmap, year one can only test the promise of a discount, not the discount.</span></li>
+  </ol></aside>
+</section>
 
-<section class="card"><h2 style="margin-top:0">3. Metrics and guardrails</h2><div class="grid">
-<div><h3>Primary metrics</h3><ul><li>Activation rate from eligible customers who start sign-up.</li><li>Retention at 3, 6, and 12 months.</li><li>Revenue and margin per active line.</li><li>Roaming attach rate among travellers.</li></ul></div>
-<div><h3>Guardrails</h3><ul><li>Complaints per 1,000 lines and billing-comprehension checks.</li><li>Support contacts per activation.</li><li>Port-in and eSIM failure rates by partner.</li><li>No price or coverage claim ships without evidence a customer can check.</li></ul></div>
-</div><p>If complaints or support contacts rise, expansion work pauses and the team fixes reliability and clarity first. Retention bought with confusion is not retention.</p></section>
+<section class="block" id="metrics" aria-labelledby="h-met">
+  <div>
+    <h2 id="h-met">Metrics and guardrails</h2>
+    <h3>Primary metrics: is it working?</h3>
+    <table class="stack">
+      <thead><tr><th scope="col" class="half">Metric</th><th scope="col">Where the roadmap works on it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Activation rate, from eligible customers who start sign-up</th><td data-l="Roadmap">Quarter 1, drop-out and plan picker</td></tr>
+        <tr><th scope="row">Retention at 3, 6 and 12 months<sup><a href="#n8" aria-label="Note 8">8</a></sup></th><td data-l="Roadmap">Quarter 2, discount anniversary. Quarter 4, scale</td></tr>
+        <tr><th scope="row">Revenue and margin per active line</th><td data-l="Roadmap">Quarter 3, price tests. Quarter 4, year-two bets</td></tr>
+        <tr><th scope="row">Roaming attach rate among travellers</th><td data-l="Roadmap">Quarter 2, prompts before travel</td></tr>
+      </tbody>
+    </table>
+    <h3>Guardrails: is it hurting anyone?</h3>
+    <table class="stack">
+      <thead><tr><th scope="col" class="half">Guardrail</th><th scope="col">What happens if it slips</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Complaints per 1,000 lines, and billing-comprehension checks</th><td data-l="If it slips">Expansion work pauses</td></tr>
+        <tr><th scope="row">Support contacts per activation</th><td data-l="If it slips">Expansion work pauses</td></tr>
+        <tr><th scope="row">Port-in and eSIM failure rates, by partner</th><td data-l="If it slips">Goes to the partner performance review</td></tr>
+        <tr><th scope="row">Evidence a customer can check, for every price or coverage claim</th><td data-l="If it slips">The claim does not ship</td></tr>
+      </tbody>
+    </table>
+    <p class="rule">If complaints or support contacts rise, expansion work pauses and the team fixes reliability and clarity first. Retention bought with confusion is not retention.</p>
+  </div>
+  <aside class="notes" aria-label="Notes on the metrics"><ol>
+    <li id="n8"><b>8</b><span>The 12-month figure is slow. A group that joins in Quarter 1 cannot be read until Quarter 1 of the next year, so the 3 and 6-month figures steer year one.</span></li>
+  </ol></aside>
+</section>
+
+<section class="block" id="day" aria-labelledby="h-day">
+  <div>
+    <h2 id="h-day">A day in this job</h2>
+    <p>The job is deciding what to build, proving it with customer and commercial evidence, and answering for adoption, retention, revenue and trust.</p>
+    <table class="day stack">
+      <thead><tr><th scope="col" class="t">Time</th><th scope="col" class="w">Block</th><th scope="col">What I do</th><th scope="col" class="d">What it settles</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">9:00 AM</th><th scope="row">Metrics</th><td>Check yesterday's activations, port-in failures, churn, complaints and support contacts.</td><td data-l="Settles">Whether anything needs the team today.</td></tr>
+        <tr><th scope="row">10:00 AM</th><th scope="row">Squad planning</th><td>Set the week's priorities with engineering, design, data and research.</td><td data-l="Settles">What we say no to: work that does not move activation, retention or trust.</td></tr>
+        <tr><th scope="row">11:00 AM</th><th scope="row">Customers</th><td>Watch research sessions or read support tickets.</td><td data-l="Settles">Where people misunderstand price, data, roaming or coverage.</td></tr>
+        <tr><th scope="row">1:00 PM</th><th scope="row">Partners and money</th><td>Review network partner performance and unit cost to serve.</td><td data-l="Settles">Whether a price, plan or roaming change earns its cost.</td></tr>
+        <tr><th scope="row">2:30 PM</th><th scope="row">Product review</th><td>Present strategy, evidence and trade-offs to senior stakeholders.</td><td data-l="Settles">Whether the bet stands. Defend it with data, then change it where the challenge is right.</td></tr>
+        <tr><th scope="row">4:00 PM</th><th scope="row">Ship and measure</th><td>Review experiments and releases with the squad.</td><td data-l="Settles">Whether anything widens. Complaints, billing confusion and activation failures come first.</td></tr>
+        <tr><th scope="row">5:00 PM</th><th scope="row">Write it down</th><td>Record decisions and update the roadmap.</td><td data-l="Settles">What Marketing, Operations and Customer Experience hear about what changes for customers next.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 </main>
+
+<footer><p>Made by Imtisaal Mian for a job application. This is not a Monzo page. The model is illustrative and uses Monzo's published prices and discount rules.</p></footer>
+</div>
+
 <script>
-const plans=[{name:"10GB",price:8,note:"No roaming included"},{name:"30GB",price:12,note:"10GB Europe roaming"},{name:"Unlimited",price:20,note:"25GB roaming"}];
-let sel=1;const years=document.getElementById('years');
-function money(n){return "£"+n.toFixed(2)}
-function render(){
- document.getElementById('plans').innerHTML=plans.map((p,i)=>`<button class="plan ${i===sel?'on':''}" onclick="sel=${i};render()"><div class="price">${money(p.price)}</div><b>${p.name}</b><br><small>${p.note}</small></button>`).join('');
- const y=+years.value;document.getElementById('yearsLabel').textContent=y;
- const base=plans[sel].price;let monzoTotal=0,rivalTotal=0,rows="";
- for(let yr=1;yr<=y;yr++){
-   const discount=Math.min(30,(yr-1)*5)/100;
-   const m=base*(1-discount), r=base*Math.pow(1.05,yr-1);
-   monzoTotal+=m*12;rivalTotal+=r*12;
-   rows+=`<tr><td>Year ${yr}</td><td>${money(m)} a month</td><td>${money(r)} a month</td></tr>`;
- }
- document.getElementById('rows').innerHTML=rows;
- document.getElementById('headline').textContent=`Staying saves ${money(rivalTotal-monzoTotal)} over ${y} year${y>1?'s':''}.`;
- document.getElementById('sub').textContent=`Monzo Mobile total ${money(monzoTotal)}. Typical rising contract total ${money(rivalTotal)}. The customer can leave any month, so the saving has to be earned again each year.`;
+// All money is in whole pence, so every total matches the rows on screen.
+const PLANS = [
+  { name: "10GB",      pence: 800,  roaming: "No roaming included" },
+  { name: "30GB",      pence: 1200, roaming: "10GB Europe roaming" },
+  { name: "Unlimited", pence: 2000, roaming: "25GB roaming" }
+];
+const MAX_YEARS = 7;          // first year at the full discount
+const STEP = 5, CAP = 30;     // Monzo: points off the base price per year, and the cap
+const CONTRACT_RISE = 0.05;   // assumption, see note 2
+
+const $ = id => document.getElementById(id);
+const gbp = p => "£" + (p / 100).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function model(base) {
+  let soFar = 0, monzo = 0, contract = 0;
+  return Array.from({ length: MAX_YEARS }, (_, i) => {
+    const off = Math.min(CAP, i * STEP);
+    const us = Math.round(base * (100 - off) / 100);
+    const them = Math.round(base * Math.pow(1 + CONTRACT_RISE, i));
+    const saved = (them - us) * 12;
+    soFar += saved; monzo += us * 12; contract += them * 12;
+    return { year: i + 1, off, us, them, saved, soFar, monzo, contract };
+  });
 }
-years.oninput=render;render();
-</script></body></html>
+
+function render() {
+  const base = PLANS[+document.querySelector("[name=plan]:checked").value].pence;
+  const years = +$("years").value;
+  const data = model(base), end = data[years - 1];
+
+  // Same scale on every plan: 65% to 139% of the base price
+  const pos = p => ((p / base - 0.65) / 0.74 * 100).toFixed(1);
+
+  $("yearsLabel").textContent = years;
+  $("years").setAttribute("aria-valuetext", years + (years > 1 ? " years" : " year"));
+
+  $("rows").innerHTML = data.map(d => {
+    const a = pos(d.us), b = pos(d.them);
+    const cls = (d.year <= years ? "in" : "out") + (d.year === years ? " last" : "");
+    return `<tr class="${cls}">
+      <th scope="row">Year ${d.year}</th>
+      <td class="num">${d.off ? d.off + "%" : "None"}</td>
+      <td class="num">${gbp(d.us)}</td>
+      <td class="num">${gbp(d.them)}</td>
+      <td class="drawn"><span class="gap" aria-hidden="true"><i class="bar" style="left:${a}%;width:${(b - a).toFixed(1)}%"></i><i class="them" style="left:${b}%"></i><i class="us" style="left:${a}%"></i></span></td>
+      <td class="num yr">${gbp(d.saved)}</td>
+      <td class="num">${gbp(d.soFar)}</td>
+    </tr>`;
+  }).join("");
+
+  if (years === 1) {
+    $("headline").textContent = "Staying saves nothing in year one.";
+    $("sub").textContent = `Both cost ${gbp(end.monzo)}. The first 5% comes off after 12 months. The customer can leave any month, so year one has to be good enough without it.`;
+    return;
+  }
+  const fromDiscount = base * 12 * years - end.monzo;
+  $("headline").textContent = `Staying saves ${gbp(end.soFar)} over ${years} years.`;
+  $("sub").textContent = `Monzo Mobile costs ${gbp(end.monzo)}. The rising contract costs ${gbp(end.contract)}. Of the saving, ${gbp(fromDiscount)} is Monzo's discount and ${gbp(end.soFar - fromDiscount)} depends on the contract really rising 5% a year. The customer can leave any month, so the saving has to be earned again each year.`;
+}
+
+$("plans").insertAdjacentHTML("beforeend", PLANS.map((p, i) =>
+  `<label class="plan"><input type="radio" name="plan" value="${i}"${i === 1 ? " checked" : ""}><span>${p.name}</span><span>${p.roaming}</span><span>${gbp(p.pence)}</span></label>`).join(""));
+$("plans").addEventListener("change", render);
+$("years").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
