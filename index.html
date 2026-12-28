@@ -178,6 +178,10 @@ header .contents a{color:#fff}
 .plan{border-radius:14px;padding:10px 12px}
 .plan:has(:checked){background:#fff1ec;outline:2px solid #ff4f40}
 .plan input{accent-color:#ff4f40}
+header{padding:30px 36px 26px}header h1{font-size:clamp(30px,4vw,44px)}
+header,header h1,header p,header .contents a,header .byline,header .byline b{color:#14233c}
+header .contents li::before{color:#7a1f16}
+.assump{background:#fff;border:1px solid #ffd9d2;border-radius:14px;padding:12px 16px;font-size:14px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -187,14 +191,14 @@ header .contents a{color:#fff}
   <div class="byline"><span>Working demo by <b>Imtisaal Mian</b></span><span>Application for Lead Product Manager, Monzo Mobile</span></div>
   <div class="block">
     <div>
-      <h1>The cost of staying, compared with a contract that rises each year</h1>
-      <p>Monzo Mobile reduces the base price by 5% after each year, up to 30% after six years. Customers pay monthly and can leave without an exit fee. This demo compares that discount with a contract whose price rises each year. It then shows the work I would prioritise in the first year as Lead Product Manager, the measures I would use, and the customer problems I would watch for.</p>
+      <h1>Monzo Mobile can win customers who are tired of contracts that punish staying</h1>
+      <p>Monzo already has the banking relationship, the app customers open every day, and a price that falls the longer a customer stays. That combination is the opportunity: sell connectivity where money already lives, with consent, and prove the discount earns its cost. This demo models the discount, the commercial case, the first-year roadmap, and the measures I would use.</p>
     </div>
     <nav class="contents" aria-label="Contents"><ol>
       <li><a href="#maths">What you save by staying</a></li>
       <li><a href="#roadmap">First-year roadmap</a></li>
       <li><a href="#metrics">Metrics and guardrails</a></li>
-      <li><a href="#day">A day in this job</a></li>
+      <li><a href="#commercial">Commercial model</a></li><li><a href="#evidence">Evidence from my work</a></li><li><a href="#decision">A difficult decision</a></li>
     </ol></nav>
   </div>
 </header>
@@ -214,7 +218,7 @@ header .contents a{color:#fff}
 
     <div class="result" aria-live="polite">
       <p class="saving" id="headline"></p>
-      <p id="sub"></p>
+      <p id="sub"></p><p class="assump">Assumptions beside the figure: Monzo base prices stay unchanged in this model, although Monzo can change them and then apply your discount to the new price. The comparison is price only. It does not compare coverage, data, or roaming. Cancelling resets the accumulated discount if you rejoin, which creates a reason to stay that has to be weighed against freedom to switch.</p>
     </div>
 
     <table id="model">
@@ -273,10 +277,27 @@ header .contents a{color:#fff}
   </ol></aside>
 </section>
 
+<section class="block" id="commercial"><div>
+<h2>Whether Monzo benefits when customers stay</h2>
+<p>Illustrative model only, with invented wholesale and servicing costs, because I do not have Monzo's figures. It shows the question I would answer with real numbers in Quarter 1: does the retention the discount buys cover the revenue given to customers who would have stayed anyway?</p>
+<table><thead><tr><th>Per active line, a month</th><th class="num">Year 1</th><th class="num">Year 3</th><th class="num">Year 6</th></tr></thead>
+<tbody>
+<tr><td>Revenue after loyalty discount, £12 plan</td><td class="num">£12.00</td><td class="num">£10.80</td><td class="num">£9.60</td></tr>
+<tr><td>Wholesale network and roaming cost, assumed</td><td class="num">£5.50</td><td class="num">£5.50</td><td class="num">£5.50</td></tr>
+<tr><td>Servicing and support cost, assumed</td><td class="num">£1.20</td><td class="num">£1.20</td><td class="num">£1.20</td></tr>
+<tr><td>Contribution before acquisition cost</td><td class="num">£5.30</td><td class="num">£4.10</td><td class="num">£2.90</td></tr>
+</tbody></table>
+<p>At an assumed acquisition cost of £40 a line, a customer who leaves after year one returns £63.60 of contribution and covers acquisition. The discount only pays if it keeps customers who would otherwise leave, so I would measure retention uplift against a control group that does not see loyalty messaging, and I would stop expanding the discount if uplift does not cover the revenue surrendered.</p>
+</div></section>
+<section class="block" id="evidence"><div>
+<h2>Evidence from my work: Derby</h2>
+<p>I lead Derby at Lab Zero, a Socratic AI debugger used by approximately 1,000 students. The difficult decision was withholding answers. A normal AI helper gives the correction and students copy it. I defined the withholding rule, wrote the question sequence, and built a rules engine separate from the language model to decide mastery. Instructors can inspect every session and overturn a judgment.</p>
+<p>I tested Derby in live classes, analysed session records and instructor complaints, and revised prompts and help limits from that evidence. Schools renew programmes that include Derby, and the wider work has secured US$50,000 in commercial partnership agreements. I direct a 15-person team across curriculum, partnerships, and instruction, and I decide which pilots continue, change, or stop from enrolment, session, and renewal numbers.</p>
+</div></section>
 <section class="block" id="metrics" aria-labelledby="h-met">
   <div>
     <h2 id="h-met">Metrics and guardrails</h2>
-    <h3>Primary measures</h3>
+    <h3>Primary measures, in order: retained active lines and contribution margin first</h3>
     <table class="stack">
       <thead><tr><th scope="col" class="half">Metric</th><th scope="col">Where the roadmap works on it</th></tr></thead>
       <tbody>
@@ -303,24 +324,12 @@ header .contents a{color:#fff}
   </ol></aside>
 </section>
 
-<section class="block" id="day" aria-labelledby="h-day">
-  <div>
-    <h2 id="h-day">A day in this job</h2>
-    <p>I would decide what to build, test those decisions against customer behaviour and commercial results, and report on customer numbers, how many customers stay, revenue, and complaints about price or terms.</p>
-    <table class="day stack">
-      <thead><tr><th scope="col" class="t">Time</th><th scope="col" class="w">Block</th><th scope="col">What I do</th><th scope="col" class="d">What it settles</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">9:00 AM</th><th scope="row">Metrics</th><td>Check yesterday's activations, port-in failures, churn, complaints and support contacts.</td><td data-l="Settles">Decide whether the team needs to act today.</td></tr>
-        <tr><th scope="row">10:00 AM</th><th scope="row">Squad planning</th><td>Set the week's priorities with engineering, design, data and research.</td><td data-l="Settles">Decide which requests to decline because they would not improve joining, help customers stay, or reduce complaints.</td></tr>
-        <tr><th scope="row">11:00 AM</th><th scope="row">Customers</th><td>Watch research sessions or read support tickets.</td><td data-l="Settles">Identify where customers misunderstand the price, data allowance, roaming charges or coverage.</td></tr>
-        <tr><th scope="row">1:00 PM</th><th scope="row">Partners and money</th><td>Review the network partner's performance and the cost of serving each customer.</td><td data-l="Settles">Decide whether a change to price, plans or roaming would cover its cost.</td></tr>
-        <tr><th scope="row">2:30 PM</th><th scope="row">Product review</th><td>Present strategy, evidence and trade-offs to senior stakeholders.</td><td data-l="Settles">Decide whether to continue with the current plan. I would explain the evidence for it and change it where senior stakeholders identify a problem.</td></tr>
-        <tr><th scope="row">4:00 PM</th><th scope="row">Ship and measure</th><td>Review experiments and releases with the squad.</td><td data-l="Settles">Decide whether to expand a release. We would deal with complaints, billing confusion and failed activations before expanding it.</td></tr>
-        <tr><th scope="row">5:00 PM</th><th scope="row">Record decisions</th><td>Record decisions and update the plan.</td><td data-l="Settles">Tell Marketing, Operations and Customer Experience what will change for customers next.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+<section class="block" id="decision"><div>
+<h2>A difficult decision I would own</h2>
+<p>Finance wants roaming prompts because they raise revenue. Customer Experience reports complaints from customers who bought data they already had. Engineering can build either prompts or better allowance warnings this quarter, not both.</p>
+<p>I would ask for three pieces of evidence: how many roaming purchases were unnecessary, what margin prompts actually add after refunds, and whether customers understood their allowance before buying. If unnecessary purchases are material, I would fund allowance warnings first and defer prompts, because revenue from confusion costs trust and support time. I would record the decision, the evidence, and the date we revisit it, and I would coach the product managers on each workstream through that record so the next decision is better.</p>
+<p>Workstreams I would run in parallel: acquisition and activation, connectivity reliability with the network partner, and commercial performance. I retain pricing and discount decisions. I delegate experiment design and release sequencing, with decision reviews each week.</p>
+</div></section>
 </main>
 
 <footer><p>Made by Imtisaal Mian for a job application. This is not a Monzo page. The model is illustrative and uses Monzo's published prices and discount rules.</p></footer>
